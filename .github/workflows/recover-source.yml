@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'BlueMap-KingdomMarker-1.0.0.jar'
+      - 'force-recovery-run.txt'
       - '.github/workflows/recover-source.yml'
   workflow_dispatch:
 
