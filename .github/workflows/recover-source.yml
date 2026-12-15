@@ -1,0 +1,49 @@
+name: Recover plugin source
+
+on:
+  push:
+    paths:
+      - 'BlueMap-KingdomMarker-1.0.0.jar'
+      - '.github/workflows/recover-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Decompile plugin JAR
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p recovered-source
+          curl -fsSL https://www.benf.org/other/cfr/cfr-0.152.jar -o /tmp/cfr.jar
+          java -jar /tmp/cfr.jar BlueMap-KingdomMarker-1.0.0.jar --outputdir recovered-source --silent true
+          mkdir -p recovered-source/resources
+          unzip -o BlueMap-KingdomMarker-1.0.0.jar 'config.yml' 'plugin.yml' 'META-INF/maven/*' -d recovered-source/resources >/dev/null
+          find recovered-source -type f -maxdepth 10 -print
+
+      - name: Commit recovered source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recovered-source
+          if git diff --cached --quiet; then
+            echo "No recovered-source changes to commit."
+          else
+            git commit -m "Recover plugin source from published JAR"
+            git push
+          fi
