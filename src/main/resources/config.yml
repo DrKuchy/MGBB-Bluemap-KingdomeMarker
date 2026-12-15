@@ -1,0 +1,21 @@
+# Path to your BlueMap map configuration file
+# Can be a relative path (e.g., plugins/BlueMap/maps/world_one_normal.conf) or an absolute path
+bluemap-file: "plugins/BlueMap/maps/wipe_normal.conf"
+
+particles:
+  # Maximum distance in blocks from player to render particles (improves performance)
+  render-distance: 40.0
+
+messages:
+  prefix: "&8[&6KingdomMarker&8] "
+  no-permission: "&cYou do not have permission to execute this command."
+  reload-success: "&aConfiguration and BlueMap markers reloaded successfully!"
+  command-usage: "&eUsage: /bmkm reload"
+
+  # Sent in chat when a player enters a kingdom
+  enter-chat-enabled: true
+  enter-chat: "&7Kingdom of Team: &e%kingdom%"
+
+  # Sent in chat when a player leaves a kingdom
+  leave-chat-enabled: true
+  leave-chat: "&cYou have left the kingdom of %kingdom%"
