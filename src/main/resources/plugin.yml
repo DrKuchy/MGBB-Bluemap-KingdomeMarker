@@ -1,0 +1,16 @@
+name: BlueMap-KingdomMarker
+version: 1.1.0
+main: me.dev.bluemapkingdommarker.BlueMapKingdomMarker
+api-version: '1.20'
+author: ServerTeam
+description: Reads BlueMap markers and displays in-game particle boundaries and kingdom chat notifications.
+
+commands:
+  bmkm:
+    description: Reloads the BlueMap-KingdomMarker configuration.
+    permission: bluemapkingdommarker.admin
+    usage: /bmkm reload
+
+permissions:
+  bluemapkingdommarker.admin:
+    default: op
